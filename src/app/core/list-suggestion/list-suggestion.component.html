@@ -1,0 +1,60 @@
+<div class="container">
+
+  <h2 class="title">Liste des suggestions</h2>
+
+  <input 
+    type="text" 
+    [(ngModel)]="searchTerm" 
+    placeholder="Rechercher par titre ou catégorie..."
+    class="search-bar"
+  />
+
+  <div *ngFor="let suggestion of suggestions">
+
+    <div class="card"
+         *ngIf="
+          suggestion.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          suggestion.category.toLowerCase().includes(searchTerm.toLowerCase())
+         ">
+
+      <h3>{{ suggestion.title }}</h3>
+
+      <span class="category">{{ suggestion.category }}</span>
+
+      <p class="date">
+        {{ suggestion.date | date:'longDate' }}
+      </p>
+
+      <p class="description">
+        {{ suggestion.description }}
+      </p>
+
+      <span 
+        class="status"
+        [ngClass]="{
+          'accepted': suggestion.status === 'acceptee',
+          'refused': suggestion.status === 'refusee',
+          'pending': suggestion.status === 'en_attente'
+        }">
+        {{ suggestion.status }}
+      </span>
+
+      <div class="actions" *ngIf="suggestion.status !== 'refusee'">
+
+        <button class="like-btn"
+                (click)="like(suggestion)">
+          👍 Like {{ suggestion.nbLikes }}
+        </button>
+
+        <button class="fav-btn"
+                (click)="addToFavorites(suggestion)">
+          ❤️ Ajouter aux favoris
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
