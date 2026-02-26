@@ -1,0 +1,46 @@
+<div class="form-container">
+
+    <div class="form-card">
+  
+      <h2>➕ Ajouter une suggestion</h2>
+  
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+  
+        <div class="form-group">
+          <label>Titre</label>
+          <input type="text" formControlName="title" />
+        </div>
+  
+        <div class="form-group">
+          <label>Description</label>
+          <textarea formControlName="description"></textarea>
+        </div>
+  
+        <div class="form-group">
+          <label>Catégorie</label>
+          <select formControlName="category">
+            <option value="">-- Choisir --</option>
+            <option value="Evenement">Evenement</option>
+            <option value="Technologie">Technologie</option>
+          </select>
+        </div>
+  
+        <div class="form-group">
+          <label>Date</label>
+          <input type="text" formControlName="date" readonly />
+        </div>
+  
+        <div class="form-group">
+          <label>Status</label>
+          <input type="text" formControlName="status" readonly />
+        </div>
+  
+        <button type="submit" [disabled]="form.invalid">
+          Soumettre
+        </button>
+  
+      </form>
+  
+    </div>
+  
+  </div>
